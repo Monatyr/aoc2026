@@ -25,8 +25,9 @@ class Day1(lines: List<String>) : Problem<Int>() {
                 candidates.add(Pair(key, value))
                 continue
             }
-            val indexToReplace = if (top) candidates.indexOf(candidates.minBy { it.second }) else candidates.indexOf(candidates.maxBy { it.second })
-            if ( (top && value > candidates[indexToReplace].second) || (!top && value < candidates[indexToReplace].second)) {
+            val indexToReplace =
+                if (top) candidates.indexOf(candidates.minBy { it.second }) else candidates.indexOf(candidates.maxBy { it.second })
+            if ((top && value > candidates[indexToReplace].second) || (!top && value < candidates[indexToReplace].second)) {
                 candidates[indexToReplace] = Pair(key, value)
             }
         }
